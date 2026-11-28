@@ -14,21 +14,19 @@ extern "C" {
 
 #include "testrunnerswitcher.h"
 
-/*stands in for an enum class owned by an external C++ SDK*/
-namespace external_sdk
+#define TEST_ENUM_CLASS_VALUES \
+    TEST_ENUM_CLASS_VALUE_A, \
+    TEST_ENUM_CLASS_VALUE_B
+
+namespace test_namespace
 {
     enum class test_enum_class
     {
-        kFirst = 3,
-        kSecond = 7
+        TEST_ENUM_CLASS_VALUES
     };
 }
 
-using TEST_ENUM_CLASS = external_sdk::test_enum_class;
-
-#define TEST_ENUM_CLASS_VALUES \
-    kFirst, \
-    kSecond
+using TEST_ENUM_CLASS = test_namespace::test_enum_class;
 
 TEST_DEFINE_ENUM_CLASS_TYPE(TEST_ENUM_CLASS, TEST_ENUM_CLASS_VALUES)
 
@@ -36,14 +34,12 @@ BEGIN_TEST_SUITE(enum_class_ut)
 
 TEST_FUNCTION(ASSERT_ARE_EQUAL_with_equal_enum_class_values_succeeds) // no-srs
 {
-    // act
-    ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, TEST_ENUM_CLASS::kFirst);
+    ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, test_namespace::test_enum_class::TEST_ENUM_CLASS_VALUE_A);
 }
 
 TEST_FUNCTION(ASSERT_ARE_NOT_EQUAL_with_different_enum_class_values_succeeds) // no-srs
 {
-    // act
-    ASSERT_ARE_NOT_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, TEST_ENUM_CLASS::kSecond);
+    ASSERT_ARE_NOT_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_B);
 }
 
 END_TEST_SUITE(enum_class_ut)

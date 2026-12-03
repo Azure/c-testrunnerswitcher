@@ -117,7 +117,10 @@ ASSERT_FAIL(message_format, ...)
 // Custom type support
 TEST_DEFINE_ENUM_TYPE(MY_ENUM, VALUE1, VALUE2, VALUE3)
 TEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(MY_ENUM, VALUE1, VALUE2)
+```
 
+### Enum Class Support (C++ only)
+```cpp
 using COLOR = shapes::Color;
 TEST_DEFINE_ENUM_CLASS_TYPE(COLOR, kRed, kGreen)
 ```

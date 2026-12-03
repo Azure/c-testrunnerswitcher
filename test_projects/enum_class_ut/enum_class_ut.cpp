@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#ifdef CPPUNITTEST_SYMBOL
+#if defined CPPUNITTEST_SYMBOL && defined USE_CTEST
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,7 +10,7 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-#endif /*CPPUNITTEST_SYMBOL*/
+#endif /*CPPUNITTEST_SYMBOL && USE_CTEST*/
 
 #include "testrunnerswitcher.h"
 

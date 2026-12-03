@@ -30,6 +30,9 @@ typedef void* TEST_MUTEX_HANDLE;
 
 #define TEST_DEFINE_ENUM_TYPE(type, ...) CTEST_DEFINE_ENUM_TYPE(type, __VA_ARGS__)
 #define TEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(type, ...) CTEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(type, __VA_ARGS__)
+#ifdef __cplusplus
+#define TEST_DEFINE_ENUM_CLASS_TYPE(type, ...) CTEST_DEFINE_ENUM_CLASS_TYPE(type, __VA_ARGS__)
+#endif
 
 // if both are defined do not forget to include the ctest to cpp unit test
 #ifdef CPP_UNITTEST
@@ -263,6 +266,10 @@ namespace Microsoft \
 
 #define TEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(type, ...) \
     CTEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(type, __VA_ARGS__) \
+    TEST_USE_CTEST_FUNCTIONS_FOR_TYPE(type)
+
+#define TEST_DEFINE_ENUM_CLASS_TYPE(type, ...) \
+    CTEST_DEFINE_ENUM_CLASS_TYPE(type, __VA_ARGS__) \
     TEST_USE_CTEST_FUNCTIONS_FOR_TYPE(type)
 
 /*because for some reason this is not defined by Visual Studio, it is defined here, so it is not multiplied in every single other unittest*/

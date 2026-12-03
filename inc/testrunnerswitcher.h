@@ -268,6 +268,10 @@ namespace Microsoft \
     CTEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(type, __VA_ARGS__) \
     TEST_USE_CTEST_FUNCTIONS_FOR_TYPE(type)
 
+#define TEST_DEFINE_ENUM_CLASS_TYPE(type, ...) \
+    CTEST_DEFINE_ENUM_CLASS_TYPE(type, __VA_ARGS__) \
+    TEST_USE_CTEST_FUNCTIONS_FOR_TYPE(type)
+
 /*because for some reason this is not defined by Visual Studio, it is defined here, so it is not multiplied in every single other unittest*/
 namespace Microsoft
 {

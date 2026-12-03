@@ -34,11 +34,21 @@ BEGIN_TEST_SUITE(enum_class_ut)
 
 TEST_FUNCTION(ASSERT_ARE_EQUAL_with_equal_enum_class_values_succeeds) // no-srs
 {
+    // arrange
+
+    // act
+
+    // assert
     ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, test_namespace::test_enum_class::TEST_ENUM_CLASS_VALUE_A);
 }
 
 TEST_FUNCTION(ASSERT_ARE_NOT_EQUAL_with_different_enum_class_values_succeeds) // no-srs
 {
+    // arrange
+
+    // act
+
+    // assert
     ASSERT_ARE_NOT_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_B);
 }
 

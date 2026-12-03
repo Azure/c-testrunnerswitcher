@@ -118,7 +118,6 @@ ASSERT_FAIL(message_format, ...)
 TEST_DEFINE_ENUM_TYPE(MY_ENUM, VALUE1, VALUE2, VALUE3)
 TEST_DEFINE_ENUM_TYPE_WITHOUT_INVALID(MY_ENUM, VALUE1, VALUE2)
 
-// C++ enum such as an enum class (C++ only): alias + bare enumerator names
 using COLOR = shapes::Color;
 TEST_DEFINE_ENUM_CLASS_TYPE(COLOR, kRed, kGreen)
 ```
